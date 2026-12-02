@@ -19,6 +19,7 @@
 | 인터넷 연결 | 인터넷 게이트웨이 `B3-1-igw` + 라우팅 테이블 `B3-1-rtb-public` (`0.0.0.0/0 → IGW`) |
 | 접근 제어 | 보안 그룹 `B3-1-web-sg` — HTTP `80`은 `0.0.0.0/0`, SSH `22`는 내 IP `/32`만 허용 |
 | 웹 서버 | EC2 (인스턴스) `B3-1-web` (`t3.micro`, Ubuntu)에서 Nginx가 경내의 페이지(`index.html`)를 응답 |
+| 권한 관리 (IAM) | IAM 사용자 `B3-1-readonly`에 `AmazonEC2ReadOnlyAccess`만 부여 — EC2 조회는 되고 생성은 거부됨을 확인 후 삭제 |
 
 ---
 
@@ -70,6 +71,7 @@ B3-1-aws-deploy/
 - **퍼블릭 IP와 프라이빗 IP** : 퍼블릭 IP(`52.79.189.169`)는 인터넷에서 서버를 찾을 때 쓰는 주소이고, 프라이빗 IP(`10.0.13.173`)는 VPC 안에서만 통하는 주소이다. 브라우저에 퍼블릭 IP를 치면 사이트가 열렸다.
 - **키 페어** : 자물쇠와 열쇠 한 쌍이다. 공개 키는 서버에 걸린 자물쇠이고, 맥북의 비밀 키(`B3-1-key.pem`)가 그 자물쇠를 여는 열쇠이다. SSH 접속에 사용했다.
 - **가용 영역(AZ)** : 리전 안의 분리된 구역이다. 이번 서브넷은 `ap-northeast-2a`에 두었다.
+- **IAM과 보안 그룹** : 보안 그룹은 네트워크로 누가 서버에 들어올지 거르는 필터이고, IAM은 AWS 계정 안에서 누가 어떤 작업을 할 수 있는지 정하는 권한이다. 읽기 전용 사용자로 로그인하니 EC2 목록은 보였지만 키 페어 생성은 `not authorized to perform: ec2:CreateKeyPair` 오류로 막혔다.
 
 ---
 
@@ -127,6 +129,18 @@ B3-1-aws-deploy/
 | VPC 삭제 전 목록 | [📷 VPC 삭제 전 화면 보기](docs/screenshots/13-cleanup-vpc-delete.png) |
 | VPC 삭제 완료 | [📷 VPC 삭제 완료 화면 보기](docs/screenshots/14-cleanup-vpc-deleted.png) |
 | 보안 그룹 확인 | [📷 보안 그룹 정리 화면 보기](docs/screenshots/15-cleanup-sg.png) |
+
+### 🔗 IAM 권한 실습
+
+| 구분 | 스크린샷 |
+|:---:|:---:|
+| IAM 사용자 생성 | [📷 사용자 생성 화면 보기](docs/screenshots/16-iam-user-create.png) |
+| 정책 연결 | [📷 정책 연결 화면 보기](docs/screenshots/17-iam-policy.png) |
+| 사용자 생성 완료 | [📷 생성 완료 화면 보기](docs/screenshots/18-iam-user-created.png) |
+| IAM 사용자로 EC2 조회 | [📷 EC2 조회 화면 보기](docs/screenshots/19-iam-login-ec2.png) |
+| 키 페어 생성 거부 | [📷 권한 거부 화면 보기](docs/screenshots/20-iam-denied.png) |
+| 사용자 삭제 확인 | [📷 삭제 확인 화면 보기](docs/screenshots/21-iam-user-delete.png) |
+| 사용자 삭제 완료 | [📷 삭제 완료 화면 보기](docs/screenshots/22-iam-user-deleted.png) |
 
 인코딩 문제의 증상·원인·해결은 [docs/troubleshooting.md](docs/troubleshooting.md)에, 리소스 정리 순서는 [docs/cleanup-checklist.md](docs/cleanup-checklist.md)에 있다.
 

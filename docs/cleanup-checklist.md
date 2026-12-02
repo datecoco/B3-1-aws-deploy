@@ -29,3 +29,8 @@
   - `B3-1-web-sg`가 남아 있지 않은지 확인한다. VPC 삭제 목록에는 없었고, 확인 시점에는 이미 없었다.
   - 남은 것은 기본 VPC의 default 보안 그룹뿐이다. 그대로 둔다.
   - 스크린샷: [screenshots/15-cleanup-sg.png](screenshots/15-cleanup-sg.png)
+
+## IAM 실습 정리
+
+- [x] IAM 사용자 `B3-1-readonly` 삭제 (IAM 사용자 0개 확인)
+  - 스크린샷: [screenshots/21-iam-user-delete.png](screenshots/21-iam-user-delete.png), [screenshots/22-iam-user-deleted.png](screenshots/22-iam-user-deleted.png)
