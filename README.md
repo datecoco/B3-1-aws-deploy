@@ -79,7 +79,7 @@ B3-1-aws-deploy/
 
 ![B3-1 아키텍처 구성도](docs/architecture.png)
 
-구성도 설명은 [docs/architecture.md](docs/architecture.md)에 있다.
+[📐 구성도 설명 보기](docs/architecture.md)
 
 ```
 [브라우저]  http://52.79.189.169
@@ -142,7 +142,9 @@ B3-1-aws-deploy/
 | 사용자 삭제 확인 | [📷 삭제 확인 화면 보기](docs/screenshots/21-iam-user-delete.png) |
 | 사용자 삭제 완료 | [📷 삭제 완료 화면 보기](docs/screenshots/22-iam-user-deleted.png) |
 
-인코딩 문제의 증상·원인·해결은 [docs/troubleshooting.md](docs/troubleshooting.md)에, 리소스 정리 순서는 [docs/cleanup-checklist.md](docs/cleanup-checklist.md)에 있다.
+[🛠️ 인코딩 문제 해결 과정 보기](docs/troubleshooting.md)
+
+[🧹 리소스 정리 체크리스트 보기](docs/cleanup-checklist.md)
 
 ---
 
