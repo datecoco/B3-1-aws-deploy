@@ -10,7 +10,7 @@
 
 ### 증상
 
-브라우저에서 `http://52.79.189.169`를 열었을 때, 의도한 제목 `B3-1 경내의 첫 웹서버 🚀`와 본문 `AWS VPC + EC2 + Nginx로 배포했어요.`가 깨져 보였다. 한글과 이모지 자리가 다른 한자나 ◆로 표시되었다.
+브라우저에서 `http://52.79.189.169`를 열었을 때, 의도한 제목 `B3-1 첫 웹서버 🚀`와 본문 `AWS VPC + EC2 + Nginx로 배포했어요.`가 깨져 보였다. 한글과 이모지 자리가 다른 한자나 ◆로 표시되었다.
 
 그 전에 같은 주소에서는 Nginx 기본 환영 페이지(`Welcome to nginx!`)가 정상적으로 보였고([screenshots/09-browser.png](screenshots/09-browser.png)), 문제는 한글·이모지가 들어간 페이지를 올린 뒤에 생겼다.
 
@@ -23,7 +23,7 @@
 `<meta charset="UTF-8">`를 넣은 HTML로 `/var/www/html/index.html`을 다시 저장했다.
 
 ```bash
-echo '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>B3-1</title></head><body><h1>B3-1 경내의 첫 웹서버 🚀</h1><p>AWS VPC + EC2 + Nginx로 배포했어요.</p></body></html>' | sudo tee /var/www/html/index.html
+echo '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>B3-1</title></head><body><h1>B3-1 첫 웹서버 🚀</h1><p>AWS VPC + EC2 + Nginx로 배포했어요.</p></body></html>' | sudo tee /var/www/html/index.html
 ```
 
 이후 같은 주소에서 제목과 본문이 정상적으로 표시되었다. ([screenshots/10-my-page.png](screenshots/10-my-page.png))

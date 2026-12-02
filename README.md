@@ -18,7 +18,7 @@
 | 퍼블릭 서브넷 | `B3-1-subnet-public1-ap-northeast-2a`, `10.0.0.0/20`, 가용 영역(AZ) `ap-northeast-2a` |
 | 인터넷 연결 | 인터넷 게이트웨이 `B3-1-igw` + 라우팅 테이블 `B3-1-rtb-public` (`0.0.0.0/0 → IGW`) |
 | 접근 제어 | 보안 그룹 `B3-1-web-sg` — HTTP `80`은 `0.0.0.0/0`, SSH `22`는 내 IP `/32`만 허용 |
-| 웹 서버 | EC2 (인스턴스) `B3-1-web` (`t3.micro`, Ubuntu)에서 Nginx가 경내의 페이지(`index.html`)를 응답 |
+| 웹 서버 | EC2 (인스턴스) `B3-1-web` (`t3.micro`, Ubuntu)에서 Nginx가 `index.html` 페이지를 응답 |
 | 권한 관리 (IAM) | IAM 사용자 `B3-1-readonly`에 `AmazonEC2ReadOnlyAccess`만 부여 — EC2 조회는 되고 생성은 거부됨을 확인 후 삭제 |
 
 ---
@@ -42,7 +42,7 @@
 | 보안 그룹 | `B3-1-web-sg` — `22`=내 IP `/32`, `80`=`0.0.0.0/0` |
 | EC2 (인스턴스) | `B3-1-web`, `t3.micro`, Ubuntu, 퍼블릭 IP `52.79.189.169`, 프라이빗 IP `10.0.13.173` |
 | 키 페어 | `B3-1-key.pem` |
-| 웹 | Nginx, `index.html` 제목: `B3-1 경내의 첫 웹서버 🚀` |
+| 웹 | Nginx, `index.html` 제목: `B3-1 첫 웹서버 🚀` |
 
 ---
 
@@ -118,7 +118,7 @@ B3-1-aws-deploy/
 | Nginx 실행 | [📷 Nginx 실행 화면 보기](docs/screenshots/08-nginx-running.png) |
 | Nginx 기본 페이지 | [📷 기본 페이지 화면 보기](docs/screenshots/09-browser.png) |
 | 한글 깨짐 (트러블슈팅) | [📷 한글 깨짐 화면 보기](docs/screenshots/troubleshoot-encoding.png) |
-| 경내의 페이지 | [📷 내 페이지 화면 보기](docs/screenshots/10-my-page.png) |
+| 내 페이지 | [📷 내 페이지 화면 보기](docs/screenshots/10-my-page.png) |
 
 ### 🔗 리소스 정리
 
@@ -164,7 +164,7 @@ ssh -i ~/Downloads/B3-1-key.pem ubuntu@52.79.189.169
 6. `/var/www/html/index.html`에 페이지를 작성한다. 한글·이모지를 쓰려면 `<meta charset="UTF-8">`를 넣는다.
 
 ```bash
-echo '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>B3-1</title></head><body><h1>B3-1 경내의 첫 웹서버 🚀</h1><p>AWS VPC + EC2 + Nginx로 배포했어요.</p></body></html>' | sudo tee /var/www/html/index.html
+echo '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>B3-1</title></head><body><h1>B3-1 첫 웹서버 🚀</h1><p>AWS VPC + EC2 + Nginx로 배포했어요.</p></body></html>' | sudo tee /var/www/html/index.html
 ```
 
 7. 브라우저에서 `http://퍼블릭IP`로 접속해 페이지를 확인한다.
