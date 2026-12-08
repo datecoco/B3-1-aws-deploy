@@ -11,9 +11,10 @@ B3-1 실습을 일반 아키텍처 다이어그램으로 정리한 구성도입�
 | 프로토스 | 역할 | 이번 실습 (AWS) | Oracle Cloud |
 |---|---|---|---|
 | 배틀넷 아시아 서버 | 리전 | 서울 `ap-northeast-2` | 오사카 |
+| - | 가용 영역 (물리 데이터센터) | `ap-northeast-2a` | - |
 | 넥서스 | 클라우드 네트워크 전체 (기지) | VPC<br>`10.0.0.0/16` | VCN |
 | 게이트웨이 | 인터넷 ↔ VPC 출입문<br>(거르지 않음) | Internet Gateway<br>`B3-1-igw` | Internet Gateway |
-| 파일런 전력장 | 퍼블릭 서브넷<br>(이 안에서만 건물 동작) | `10.0.0.0/20`<br>AZ `ap-northeast-2a` | Public Subnet |
+| 파일런 전력장 | 퍼블릭 서브넷<br>(이 안에서만 건물 동작) | `10.0.0.0/20` | Public Subnet |
 | 미네랄 · 가스 | 인바운드 방화벽<br>(정한 포트만 통과) | Security Group `B3-1-web-sg`<br>HTTP `80` → `0.0.0.0/0`<br>SSH `22` → 내 IP `/32` | Security List<br>SSH `22`만 |
 | 드라군 | 실제 일하는 서버 | EC2 `B3-1-web`<br>`t3.micro`, Ubuntu + Nginx<br>퍼블릭 IP `52.79.189.169` | VM `E2.1.Micro` |
 | 랠리 포인트 | 패킷 길 안내판 | 라우팅 테이블 `B3-1-rtb-public`<br>`0.0.0.0/0 → IGW` | Route Table<br>`0.0.0.0/0 → IGW` |
@@ -42,11 +43,15 @@ flowchart TB
     subgraph VPC["📦 VPC 10.0.0.0/16"]
         IGW --> RT["🗺️ 라우팅 테이블<br/>0.0.0.0/0 → IGW"]
         RT --> ALB["⚖️ ALB<br/>요청 나눠 주기 + 헬스 체크"]
-        subgraph A["퍼블릭 서브넷 A · 10.0.0.0/20 · ap-northeast-2a"]
-            EC2a["🖥️ EC2 1번 · Nginx"]
+        subgraph AZa["🏢 가용 영역 ap-northeast-2a (물리)"]
+            subgraph A["퍼블릭 서브넷 A · 10.0.0.0/20 (소프트웨어)"]
+                EC2a["🖥️ EC2 1번 · Nginx"]
+            end
         end
-        subgraph C["퍼블릭 서브넷 C · ap-northeast-2c (새로 만듦)"]
-            EC2c["🖥️ EC2 2번 · Nginx"]
+        subgraph AZc["🏢 가용 영역 ap-northeast-2c (물리)"]
+            subgraph C["퍼블릭 서브넷 C (새로 만듦, 소프트웨어)"]
+                EC2c["🖥️ EC2 2번 · Nginx"]
+            end
         end
         ALB -->|"요청 나눔"| EC2a
         ALB -->|"요청 나눔"| EC2c
