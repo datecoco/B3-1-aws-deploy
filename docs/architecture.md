@@ -31,3 +31,29 @@ EC2(`B3-1-web`)의 Nginx가 페이지를 응답합니다.
 
 관리용 SSH(22)도 같은 게이트웨이로 들어오고, 
 보안 그룹이 맥북에서 `B3-1-key.pem`으로 허용된 내 IP만 22번을 통과시킵니다.
+
+## ⚖️ 인스턴스 2대로 늘릴 때 구조 (ALB, 확장 계획)
+
+> 실제로 구성하지 않은 확장 계획임. 현재는 EC2 1대가 병목.
+
+```mermaid
+flowchart TB
+    U["🧑 사용자 브라우저"] -->|"ALB 주소 하나로 접속"| IGW["🚪 인터넷 게이트웨이 (IGW)"]
+    subgraph VPC["📦 VPC 10.0.0.0/16"]
+        IGW --> RT["🗺️ 라우팅 테이블<br/>0.0.0.0/0 → IGW"]
+        RT --> ALB["⚖️ ALB<br/>요청 나눠 주기 + 헬스 체크"]
+        subgraph A["퍼블릭 서브넷 A · 10.0.0.0/20 · ap-northeast-2a"]
+            EC2a["🖥️ EC2 1번 · Nginx"]
+        end
+        subgraph C["퍼블릭 서브넷 C · ap-northeast-2c (새로 만듦)"]
+            EC2c["🖥️ EC2 2번 · Nginx"]
+        end
+        ALB -->|"요청 나눔"| EC2a
+        ALB -->|"요청 나눔"| EC2c
+    end
+```
+
+- 진입점을 ALB 주소 하나로 통합하고, 요청을 EC2 2대에 분산함.
+- ALB가 헬스 체크로 응답 없는 EC2를 제외함.
+- 보안 그룹 분리: ALB SG는 80을 0.0.0.0/0에 허용, EC2 SG는 ALB SG에서 오는 80만 허용.
+- ALB는 서로 다른 가용 영역의 서브넷 2개 이상 필요 → ap-northeast-2c에 서브넷 C 추가 (예: 10.0.16.0/20).
