@@ -81,6 +81,8 @@ B3-1-aws-deploy/
 
 [📐 구성도 설명 보기](docs/architecture.md)
 
+[🧮 서브넷 설명 보기](docs/subnet.md)
+
 ```
 [브라우저]  http://52.79.189.169
     → 인터넷 게이트웨이 (문, 거르지 않음)
